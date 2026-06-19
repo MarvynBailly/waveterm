@@ -15,6 +15,7 @@ export interface VTabItem {
     badge?: Badge | null;
     badges?: Badge[] | null;
     flagColor?: string | null;
+    bgColor?: string | null;
 }
 
 interface VTabProps {
@@ -66,6 +67,17 @@ export function VTab({
             flagColor = rawFlagColor;
         } catch {
             flagColor = null;
+        }
+    }
+
+    const rawBgColor = tab.bgColor;
+    let bgColor: string | null = null;
+    if (rawBgColor) {
+        try {
+            validateCssColor(rawBgColor);
+            bgColor = rawBgColor;
+        } catch {
+            bgColor = null;
         }
     }
 
@@ -168,6 +180,12 @@ export function VTab({
                 isDragging && "opacity-50"
             )}
         >
+            {bgColor && (
+                <div
+                    className="pointer-events-none absolute inset-x-1 inset-y-[4px] rounded-sm"
+                    style={{ backgroundColor: bgColor }}
+                />
+            )}
             {active && (
                 <div className="pointer-events-none absolute inset-x-1 inset-y-[4px] rounded-sm bg-foreground/10" />
             )}

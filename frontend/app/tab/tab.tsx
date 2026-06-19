@@ -42,6 +42,7 @@ interface TabVProps {
     isNew: boolean;
     badges?: Badge[] | null;
     flagColor?: string | null;
+    bgColor?: string | null;
     onClick: () => void;
     onClose: (event: React.MouseEvent<HTMLButtonElement, MouseEvent> | null) => void;
     onDragStart: (event: React.MouseEvent<HTMLDivElement, MouseEvent>) => void;
@@ -62,6 +63,7 @@ const TabV = forwardRef<HTMLDivElement, TabVProps>((props, ref) => {
         isNew,
         badges,
         flagColor,
+        bgColor,
         onClick,
         onClose,
         onDragStart,
@@ -192,7 +194,7 @@ const TabV = forwardRef<HTMLDivElement, TabVProps>((props, ref) => {
             data-tab-id={tabId}
         >
             {showDivider && <div className="tab-divider" />}
-            <div className="tab-inner">
+            <div className="tab-inner" style={bgColor ? { backgroundColor: bgColor } : undefined}>
                 <div
                     ref={editableRef}
                     className={clsx("name", { focused: isEditable })}
@@ -250,6 +252,17 @@ const TabInner = forwardRef<HTMLDivElement, TabProps>((props, ref) => {
         }
     }
 
+    const rawBgColor = tabData?.meta?.["tab:bgcolor"];
+    let bgColor: string | null = null;
+    if (rawBgColor) {
+        try {
+            validateCssColor(rawBgColor);
+            bgColor = rawBgColor;
+        } catch {
+            bgColor = null;
+        }
+    }
+
     const loadedRef = useRef(false);
     const renameRef = useRef<(() => void) | null>(null);
     const tabModel = getTabModelByTabId(id, env);
@@ -304,6 +317,7 @@ const TabInner = forwardRef<HTMLDivElement, TabProps>((props, ref) => {
             isNew={isNew}
             badges={badges}
             flagColor={flagColor}
+            bgColor={bgColor}
             onClick={handleTabClick}
             onClose={onClose}
             onDragStart={onDragStart}

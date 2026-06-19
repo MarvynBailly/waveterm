@@ -1155,6 +1155,7 @@ declare global {
         "graph:metrics"?: string[];
         "sysinfo:type"?: string;
         "tab:flagcolor"?: string;
+        "tab:bgcolor"?: string;
         "tab:background"?: string;
         "bg:*"?: boolean;
         bg?: string;

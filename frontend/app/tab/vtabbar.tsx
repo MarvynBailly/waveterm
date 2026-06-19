@@ -145,11 +145,23 @@ function VTabWrapper({
         }
     }
 
+    const rawBgColor = tabData?.meta?.["tab:bgcolor"];
+    let bgColor: string | null = null;
+    if (rawBgColor) {
+        try {
+            validateCssColor(rawBgColor);
+            bgColor = rawBgColor;
+        } catch {
+            bgColor = null;
+        }
+    }
+
     const tab: VTabItem = {
         id: tabId,
         name: tabData?.name ?? "",
         badges,
         flagColor,
+        bgColor,
     };
 
     const handleContextMenu = useCallback(
